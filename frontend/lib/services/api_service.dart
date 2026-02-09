@@ -3,7 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_application_1/models/car.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://localhost:4000/car';
+  static const String baseUrl =
+      'https://flutter-backend-production-5ae1.up.railway.app/car';
 
   static Future<List<Car>> getAllCars() async {
     try {

@@ -28,7 +28,7 @@ class SecondPage extends StatelessWidget {
               width: double.infinity,
               margin: const EdgeInsets.all(8),
               child: Image.asset(
-                'lib/pages/image/image 2.png',
+                'lib/pages/image/image_2.png',
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) =>
                     const Icon(Icons.car_rental, size: 80),

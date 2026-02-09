@@ -131,7 +131,7 @@ class _FirstPageState extends State<FirstPage> {
                         child: Container(
                           margin: const EdgeInsets.symmetric(horizontal: 40),
                           child: Image.asset(
-                            'lib/pages/image/image 1.png',
+                            'lib/pages/image/image_1.png',
                             fit: BoxFit.contain,
                             errorBuilder: (_, __, ___) =>
                                 const Icon(Icons.car_rental, size: 100),
@@ -231,7 +231,7 @@ class _FirstPageState extends State<FirstPage> {
                                                 borderRadius:
                                                     BorderRadius.circular(12),
                                                 child: Image.asset(
-                                                  'lib/pages/image/image 2.png',
+                                                  'lib/pages/image/image_2.png',
                                                   fit: BoxFit.contain,
                                                   errorBuilder: (_, __, ___) =>
                                                       const Icon(
