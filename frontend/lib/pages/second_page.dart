@@ -23,7 +23,6 @@ class SecondPage extends StatelessWidget {
         color: Colors.white,
         child: Column(
           children: [
-            // Car image
             Container(
               height: 180,
               width: double.infinity,
@@ -36,7 +35,6 @@ class SecondPage extends StatelessWidget {
               ),
             ),
 
-            // Price
             Container(
               height: 30,
               alignment: Alignment.center,
@@ -52,7 +50,6 @@ class SecondPage extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-            // Car name
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
@@ -69,7 +66,6 @@ class SecondPage extends StatelessWidget {
 
             const SizedBox(height: 6),
 
-            // Description
             Expanded(
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -204,7 +200,6 @@ class SecondPage extends StatelessWidget {
               ),
             ),
 
-            // Reserve Now button
             SafeArea(
               child: Container(
                 width: double.infinity,

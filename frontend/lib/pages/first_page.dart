@@ -13,15 +13,11 @@ class FirstPage extends StatefulWidget {
 
 class _FirstPageState extends State<FirstPage> {
   final PageController _pageController = PageController();
-  int _currentIndex = 0;
-  int _selectedProduct = 0;
   final int _discoveryIndex = 0;
 
-  // Uses teslaProducts from mock_data.dart
-
-  List<Car> _cars = []; // Initialize as empty
+  List<Car> _cars = [];
   List<Car> _discoveryCars = [];
-  bool isLoading = true; // Start as true
+  bool isLoading = true;
 
   @override
   void initState() {
@@ -33,16 +29,17 @@ class _FirstPageState extends State<FirstPage> {
     try {
       final cars = await ApiService.getAllCars();
       setState(() {
-        _cars = cars;
-        // Verify if cars list is not empty before assigning to _discoveryCars
-        _discoveryCars = cars.isNotEmpty ? cars : [];
+        _cars = cars.where((car) => car.id == 1).toList();
+        _discoveryCars = cars
+            .where((car) => [2, 3, 4].contains(car.id))
+            .toList();
+
         isLoading = false;
       });
     } catch (e) {
       setState(() {
         isLoading = false;
       });
-      // Show error snackbar
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -89,7 +86,6 @@ class _FirstPageState extends State<FirstPage> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                // Tesla products navigation
                 Container(
                   height: 50,
                   color: Colors.white,
@@ -97,46 +93,31 @@ class _FirstPageState extends State<FirstPage> {
                     vertical: 8,
                     horizontal: 16,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: teslaProducts.asMap().entries.map((entry) {
-                      int index = entry.key;
-                      String product = entry.value;
-                      return GestureDetector(
-                        onTap: () => setState(() => _selectedProduct = index),
-                        child: Container(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: teslaProducts.map((product) {
+                        return Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 8,
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
                           child: Text(
                             product,
                             style: TextStyle(
-                              color: _selectedProduct == index
-                                  ? Colors.black
-                                  : Colors.grey[600],
-                              fontWeight: _selectedProduct == index
-                                  ? FontWeight.bold
-                                  : FontWeight.normal,
+                              color: Colors.grey[600],
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
-                        ),
-                      );
-                    }).toList(),
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ),
-
-                // Main car display
                 Expanded(
                   flex: 2,
                   child: PageView.builder(
                     controller: _pageController,
-                    onPageChanged: (index) =>
-                        setState(() => _currentIndex = index),
                     itemCount: _cars.length,
                     itemBuilder: (context, index) {
                       final car = _cars[index];
@@ -161,28 +142,8 @@ class _FirstPageState extends State<FirstPage> {
                   ),
                 ),
 
-                // Page indicator
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    _cars.length,
-                    (index) => Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _currentIndex == index
-                            ? Colors.black
-                            : Colors.grey[400],
-                      ),
-                    ),
-                  ),
-                ),
-
                 const SizedBox(height: 20),
 
-                // Discovery section
                 Expanded(
                   flex: 2,
                   child: Container(
@@ -196,7 +157,6 @@ class _FirstPageState extends State<FirstPage> {
                     ),
                     child: Column(
                       children: [
-                        // Discovery header
                         Padding(
                           padding: const EdgeInsets.all(16),
                           child: Row(
@@ -241,8 +201,6 @@ class _FirstPageState extends State<FirstPage> {
                             ],
                           ),
                         ),
-
-                        // Discovery cars grid
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -274,7 +232,7 @@ class _FirstPageState extends State<FirstPage> {
                                                     BorderRadius.circular(12),
                                                 child: Image.asset(
                                                   'lib/pages/image/image 2.png',
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                   errorBuilder: (_, __, ___) =>
                                                       const Icon(
                                                         Icons.car_rental,
